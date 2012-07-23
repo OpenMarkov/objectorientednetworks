@@ -1,0 +1,96 @@
+/*
+* Copyright 2011 CISIAD, UNED, Spain
+*
+* Licensed under the European Union Public Licence, version 1.1 (EUPL)
+*
+* Unless required by applicable law, this code is distributed
+* on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
+*/
+
+package org.openmarkov.oobn.io.strings;
+
+import java.io.Serializable;
+
+public enum XMLTags implements Serializable {
+	ADDITIONAL_CONSTRAINTS("AdditionalConstraints"),
+	ADDITIONAL_PROPERTIES("AdditionalProperties"),
+	AGENTS("Agents"),
+	AGENT("Agent"),
+	ALWAYS_OBSERVED("AlwaysObserved"),
+	ARGUMENT("Argument"),
+	BRANCH("Branch"),
+	COEFFICIENTS("Coefficients"),
+	COVARIANCE_MATRIX("CovarianceMatrix"),
+	COMMENT("Comment"),
+	COORDINATES("Coordinates"),
+	COORDINATES_SHIFT("CoordinatesShift"),
+	CONSTRAINT("Constraint"),
+	CONSTRAINTS("Constraints"),
+	CRITERION("Criterion"),
+	CYCLE_LENGTH("CycleLength"),
+	DECISION_CRITERIA("DecisionCriteria"),
+	DISCOUNT_RATE("DiscountRate"),
+	EVIDENCE("Evidence"),
+	EVIDENCE_CASE("EvidenceCase"),	
+	HORIZON("Horizon"),
+	INFERENCE_OPTIONS("InferenceOptions"),
+	INSTANCE("Instance"),
+	INSTANCE_LINK("InstanceLink"),
+	INSTANCE_LINKS("InstanceLinks"),
+	INSTANCE_NODE("InstanceNode"),
+	INSTANCE_NODES("Nodes"),
+	INSTANCES("Instances"),
+	INTERVAL("Interval"),
+	LABEL("Label"),
+	LANGUAGE("Language"),
+	LINK("Link"),
+	LINKS("Links"),
+	NUMERIC_VARIABLES("NumericVariables"),
+    MODEL("Model"),
+	OPEN_MARKOV_XML("OpenMarkov"),
+	POLICIES("Policies"),
+	POTENTIAL("Potential"),
+	POTENTIALS("Potentials"),
+	PRECISION("Precision"),
+	PRM("Prm"),
+	PROB_NET("ProbNet"),
+	PROPERTY("Property"),
+	STATE("State"),
+	STATES("States"),
+	SUBPOTENTIALS("Subpotentials"),
+	THRESHOLD("Threshold"),
+	THRESHOLDS("Thresholds"),
+	TIME_UNIT("TimeUnit"),
+	TIME_VARIABLE("TimeVariable"),
+	TOP_VARIABLE("TopVariable"),
+	UNIT("Unit"),
+	UTILITY_VARIABLE("UtilityVariable"),
+	VALUE("Value"),
+	VALUES("Values"),
+	VARIABLE("Variable"),
+	VARIABLES("Variables"), 
+	PURPOSE("Purpose"),
+	RELEVANCE("Relevance"),
+	REVELATION_CONDITIONS("RevelationCondition"),
+	BRANCHES("Branches"),
+	UNCERTAIN_VALUES("UncertainValues"),
+	;
+	
+	private int type;
+	
+	private String name;
+	
+	XMLTags(String name) {
+		this.name = name;
+		this.type = this.ordinal();
+	}
+	
+	public String toString() {
+		return name;
+	}
+	
+	public int getType() {
+		return type;
+	}
+	
+}
