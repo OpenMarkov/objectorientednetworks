@@ -1,4 +1,4 @@
-package org.openmarkov.oobn.constraint;
+package org.openmarkov.objectOrientedNetworks.constraint;
 
 import java.util.ArrayList;
 
@@ -11,8 +11,8 @@ import org.openmarkov.core.model.network.constraint.ConstraintBehavior;
 import org.openmarkov.core.model.network.constraint.PNConstraint;
 import org.openmarkov.core.model.network.constraint.UtilConstraints;
 import org.openmarkov.core.model.network.constraint.annotation.Constraint;
-import org.openmarkov.oobn.OOBNet;
-import org.openmarkov.oobn.action.AddInstanceEdit;
+import org.openmarkov.objectOrientedNetworks.OOBNet;
+import org.openmarkov.objectOrientedNetworks.action.AddInstanceEdit;
 
 @Constraint (name = "NoInstances", defaultBehavior = ConstraintBehavior.YES)
 public class NoInstances extends PNConstraint {

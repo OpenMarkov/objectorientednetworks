@@ -7,7 +7,7 @@
 * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
 */
 
-package org.openmarkov.oobn.gui;
+package org.openmarkov.objectOrientedNetworks.gui;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Point2D;
@@ -27,10 +27,10 @@ import org.openmarkov.core.gui.graphic.VisualNetwork;
 import org.openmarkov.core.gui.graphic.VisualNode;
 import org.openmarkov.core.gui.window.edition.EditorPanel;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.oobn.InstanceLink;
-import org.openmarkov.oobn.InstanceNode;
-import org.openmarkov.oobn.OOBNet;
-import org.openmarkov.oobn.action.AddInstanceLinkEdit;
+import org.openmarkov.objectOrientedNetworks.InstanceLink;
+import org.openmarkov.objectOrientedNetworks.InstanceNode;
+import org.openmarkov.objectOrientedNetworks.OOBNet;
+import org.openmarkov.objectOrientedNetworks.action.AddInstanceLinkEdit;
 
 public class VisualOONetwork extends VisualNetwork
 {
@@ -165,13 +165,13 @@ public class VisualOONetwork extends VisualNetwork
      *         element, else returns null.
      */
     @Override
-    public VisualElement whatElementInPosition(Point2D.Double position,
+    public VisualElement getElementInPosition(Point2D.Double position,
                                                 Graphics2D g) {
 
         VisualElement elementSelected = null;
 
         if ((elementSelected = whatInstanceInPosition(position, g)) == null) {
-           elementSelected = super.whatElementInPosition (position, g);
+           elementSelected = super.getElementInPosition (position, g);
         }
 
         return elementSelected;
@@ -423,7 +423,7 @@ public class VisualOONetwork extends VisualNetwork
         }
         else
         {
-            selectedElement = super.select (cursorPosition, g);
+            selectedElement = super.selectElementInPosition (cursorPosition, g);
         }
         return selectedElement;
     }

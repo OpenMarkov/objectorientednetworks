@@ -7,7 +7,7 @@
  * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
  */
 
-package org.openmarkov.oobn.io;
+package org.openmarkov.objectOrientedNetworks.io;
 
 import java.io.File;
 import java.io.IOException;
@@ -27,21 +27,12 @@ import org.openmarkov.core.io.format.annotation.FormatType;
 import org.openmarkov.core.model.network.EvidenceCase;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
-import org.openmarkov.core.model.network.type.BayesianNetworkType;
-import org.openmarkov.core.model.network.type.DECPOMDPType;
-import org.openmarkov.core.model.network.type.DecisionAnalysisNetworkType;
-import org.openmarkov.core.model.network.type.InfluenceDiagramType;
-import org.openmarkov.core.model.network.type.MDPType;
 import org.openmarkov.core.model.network.type.NetworkType;
-import org.openmarkov.core.model.network.type.POMDPType;
-import org.openmarkov.core.model.network.type.SimpleMarkovModelType;
-import org.openmarkov.core.model.network.type.TuningNetworkType;
 import org.openmarkov.io.probmodel.strings.XMLAttributes;
-import org.openmarkov.io.probmodel.strings.XMLNetworkType;
 import org.openmarkov.io.probmodel.strings.XMLTags;
-import org.openmarkov.oobn.InstanceLink;
-import org.openmarkov.oobn.OOBNet;
-import org.openmarkov.oobn.type.OOBNType;
+import org.openmarkov.objectOrientedNetworks.InstanceLink;
+import org.openmarkov.objectOrientedNetworks.OOBNet;
+import org.openmarkov.objectOrientedNetworks.io.strings.OOXMLTags;
 
 /**
  * @author manuel
@@ -49,7 +40,7 @@ import org.openmarkov.oobn.type.OOBNType;
  *         adittionalProperties. ProbNet initialization was fixed. Method to get
  *         network comments was added.
  */
-@FormatType(name = "OOBNReader", extension = "pgmx", description="OpenMarkov OOBN", role = "Reader")
+//@FormatType(name = "OOBNReader", extension = "pgmx", description="OpenMarkov OOBN", role = "Reader")
 public class OOBNReader extends org.openmarkov.io.probmodel.PGMXReader {
 
 	// Attributes
@@ -84,6 +75,7 @@ public class OOBNReader extends org.openmarkov.io.probmodel.PGMXReader {
      *            = path + network name + extension. <code>String</code>
      * @return The <code>ProbNet</code> readed or <code>null</code>
      */	
+	@Override
     public ProbNetInfo loadProbNet(InputStream file, String netName) throws ParserException {
         SAXBuilder builder = new SAXBuilder();
         Document document = null;
@@ -125,38 +117,9 @@ public class OOBNReader extends org.openmarkov.io.probmodel.PGMXReader {
             // Read Evidence
             Element xMLEvidence = root.getChild(XMLTags.EVIDENCE.toString());
             evidence = getEvidence(xMLEvidence, probNet);
-        }	
-	
-    private NetworkType getNetworkType(Element xMLProbNet)
-            throws ParserException {
-        String sType = xMLProbNet.getAttributeValue(XMLAttributes.TYPE
-                .toString());
-        for (XMLNetworkType candidateType : XMLNetworkType.values()) {
-            if (candidateType.toString().contentEquals(sType)) {
-                if (candidateType == XMLNetworkType.BAYESIAN_NETWORK) {
-                    return BayesianNetworkType.getUniqueInstance();
-                } else if (candidateType == XMLNetworkType.INFLUENCE_DIAGRAM) {
-                    return InfluenceDiagramType.getUniqueInstance();
-                } else if (candidateType == XMLNetworkType.SMM) {
-                    return SimpleMarkovModelType.getUniqueInstance();
-                } else if (candidateType == XMLNetworkType.MDP) {
-                    return MDPType.getUniqueInstance();
-                } else if (candidateType == XMLNetworkType.POMDP) {
-                    return POMDPType.getUniqueInstance();
-                } else if (candidateType == XMLNetworkType.DECISION_ANALYSIS_NETWORK) {
-                    return DecisionAnalysisNetworkType.getUniqueInstance();
-                } else if (candidateType ==  XMLNetworkType.DEC_POMDP) {
-                    return  DECPOMDPType.getUniqueInstance();
-                } else if (candidateType ==  XMLNetworkType.OOBN) {
-                    return  OOBNType.getUniqueInstance();
-                } else if (candidateType ==  XMLNetworkType.TUNING_NETWORK) {
-                    return  TuningNetworkType.getUniqueInstance();
-                }
-            }
         }
-        throw new ParserException("No network type found in file.");
-    }	
-
+        return new ProbNetInfo(probNet, evidence);
+    }
 	
 	/**
 	 * @param netName 
@@ -167,13 +130,13 @@ public class OOBNReader extends org.openmarkov.io.probmodel.PGMXReader {
 	 * @throws ParserException
 	 */
 	@SuppressWarnings("unchecked")
-	private void getPRM(String netName, Element root, ProbNet probNet)
+	protected void getPRM(String netName, Element root, ProbNet probNet)
 			throws ParserException {
 
-		Element xmlPrmRoot = root.getChild(XMLTags.PRM.toString());
+		Element xmlPrmRoot = root.getChild(OOXMLTags.PRM.toString());
 
 		if (xmlPrmRoot != null) {
-			Element xmlInstancesRoot = xmlPrmRoot.getChild(XMLTags.INSTANCES.toString());
+			Element xmlInstancesRoot = xmlPrmRoot.getChild(OOXMLTags.INSTANCES.toString());
 			List<Element> xmlInstances = xmlInstancesRoot.getChildren();
 
 			for (Element xmlInstance : xmlInstances) {
@@ -193,7 +156,7 @@ public class OOBNReader extends org.openmarkov.io.probmodel.PGMXReader {
 				}
 					
 			}
-			Element xmlInstanceLinksRoot = xmlPrmRoot.getChild(XMLTags.INSTANCE_LINKS.toString());
+			Element xmlInstanceLinksRoot = xmlPrmRoot.getChild(OOXMLTags.INSTANCE_LINKS.toString());
 			if (xmlInstanceLinksRoot != null) {			
 			List<Element> xmlInstanceLinks = xmlInstanceLinksRoot.getChildren();
 				for (Element xmlInstanceLink : xmlInstanceLinks) {

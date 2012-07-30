@@ -7,12 +7,14 @@
 * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
 */
 
-package org.openmarkov.oobn.type;
+package org.openmarkov.objectOrientedNetworks.type;
 
 import org.openmarkov.core.model.network.constraint.ConstraintBehavior;
 import org.openmarkov.core.model.network.type.NetworkType;
-import org.openmarkov.oobn.constraint.NoInstances;
+import org.openmarkov.core.model.network.type.plugin.ProbNetType;
+import org.openmarkov.objectOrientedNetworks.constraint.NoInstances;
 
+@ProbNetType(name="OOBN")
 public class OOBNType extends NetworkType
 {
     private static OOBNType instance = null;

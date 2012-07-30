@@ -7,7 +7,7 @@
 * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
 */
 
-package org.openmarkov.oobn;
+package org.openmarkov.objectOrientedNetworks;
 
 import java.util.ArrayList;
 import java.util.HashMap;

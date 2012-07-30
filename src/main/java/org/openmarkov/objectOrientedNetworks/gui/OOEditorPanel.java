@@ -6,7 +6,7 @@
  * Unless required by applicable law, this code is distributed
  * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
  */
-package org.openmarkov.oobn.gui;
+package org.openmarkov.objectOrientedNetworks.gui;
 
 import org.openmarkov.core.gui.window.edition.EditorPanel;
 import org.openmarkov.core.gui.window.edition.NetworkPanel;
@@ -20,6 +20,4 @@ public class OOEditorPanel extends EditorPanel
         super (networkPanel);
         visualNetwork = new VisualOONetwork (probNet, this);
     }
-    
-  
 }

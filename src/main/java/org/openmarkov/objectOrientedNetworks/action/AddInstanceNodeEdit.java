@@ -4,7 +4,7 @@
  * distributed on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
  */
 
-package org.openmarkov.oobn.action;
+package org.openmarkov.objectOrientedNetworks.action;
 
 import java.awt.geom.Point2D;
 
@@ -15,7 +15,7 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.operation.PotentialOperations;
-import org.openmarkov.oobn.InstanceNode;
+import org.openmarkov.objectOrientedNetworks.InstanceNode;
 
 /**
  * <code>AddProbNodeEdit</code> is a edit that allow add a node to

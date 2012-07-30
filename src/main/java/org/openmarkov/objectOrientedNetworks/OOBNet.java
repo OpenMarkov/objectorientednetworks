@@ -7,7 +7,7 @@
 * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
 */
 
-package org.openmarkov.oobn;
+package org.openmarkov.objectOrientedNetworks;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,7 +19,7 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
-import org.openmarkov.oobn.type.OOBNType;
+import org.openmarkov.objectOrientedNetworks.type.OOBNType;
 
 public class OOBNet extends ProbNet
 {

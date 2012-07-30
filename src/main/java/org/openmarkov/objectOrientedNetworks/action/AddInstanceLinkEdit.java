@@ -6,7 +6,7 @@
 * Unless required by applicable law, this code is distributed
 * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
 */
-package org.openmarkov.oobn.action;
+package org.openmarkov.objectOrientedNetworks.action;
 
 import javax.swing.undo.CannotUndoException;
 
@@ -14,9 +14,9 @@ import org.openmarkov.core.action.SimplePNEdit;
 import org.openmarkov.core.exception.DoEditException;
 import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.oobn.Instance;
-import org.openmarkov.oobn.InstanceLink;
-import org.openmarkov.oobn.OOBNet;
+import org.openmarkov.objectOrientedNetworks.Instance;
+import org.openmarkov.objectOrientedNetworks.InstanceLink;
+import org.openmarkov.objectOrientedNetworks.OOBNet;
 
 @SuppressWarnings("serial")
 public class AddInstanceLinkEdit extends SimplePNEdit{

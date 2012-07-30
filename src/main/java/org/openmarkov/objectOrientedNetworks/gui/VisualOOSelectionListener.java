@@ -1,4 +1,4 @@
-package org.openmarkov.oobn.gui;
+package org.openmarkov.objectOrientedNetworks.gui;
 
 /*
 * Copyright 2011 CISIAD, UNED, Spain

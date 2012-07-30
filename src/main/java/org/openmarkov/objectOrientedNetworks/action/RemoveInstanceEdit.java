@@ -7,7 +7,7 @@
 * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
 */
 
-package org.openmarkov.oobn.action;
+package org.openmarkov.objectOrientedNetworks.action;
 
 import java.util.HashSet;
 
@@ -23,10 +23,10 @@ import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.model.graph.Link;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
-import org.openmarkov.oobn.Instance;
-import org.openmarkov.oobn.InstanceAlreadyExistsException;
-import org.openmarkov.oobn.InstanceLink;
-import org.openmarkov.oobn.OOBNet;
+import org.openmarkov.objectOrientedNetworks.Instance;
+import org.openmarkov.objectOrientedNetworks.InstanceAlreadyExistsException;
+import org.openmarkov.objectOrientedNetworks.InstanceLink;
+import org.openmarkov.objectOrientedNetworks.OOBNet;
 
 /**
  * @author ibermejo

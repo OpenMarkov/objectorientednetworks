@@ -7,7 +7,7 @@
  * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
  */
 
-package org.openmarkov.oobn.gui;
+package org.openmarkov.objectOrientedNetworks.gui;
 
 import java.awt.Graphics2D;
 import java.awt.Shape;

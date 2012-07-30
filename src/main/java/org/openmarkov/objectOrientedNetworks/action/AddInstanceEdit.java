@@ -6,7 +6,7 @@
 * Unless required by applicable law, this code is distributed
 * on an "AS IS" basis, WITHOUT WARRANTIES OF ANY KIND.
 */
-package org.openmarkov.oobn.action;
+package org.openmarkov.objectOrientedNetworks.action;
 
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
@@ -27,9 +27,9 @@ import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
-import org.openmarkov.oobn.Instance;
-import org.openmarkov.oobn.InstanceAlreadyExistsException;
-import org.openmarkov.oobn.OOBNet;
+import org.openmarkov.objectOrientedNetworks.Instance;
+import org.openmarkov.objectOrientedNetworks.InstanceAlreadyExistsException;
+import org.openmarkov.objectOrientedNetworks.OOBNet;
 
 @SuppressWarnings("serial")
 public class AddInstanceEdit  extends CompoundEdit implements PNEdit
