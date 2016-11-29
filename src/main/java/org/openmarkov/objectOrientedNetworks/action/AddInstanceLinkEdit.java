@@ -12,7 +12,6 @@ import javax.swing.undo.CannotUndoException;
 
 import org.openmarkov.core.action.SimplePNEdit;
 import org.openmarkov.core.exception.DoEditException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.objectOrientedNetworks.Instance;
 import org.openmarkov.objectOrientedNetworks.InstanceLink;
@@ -31,7 +30,7 @@ public class AddInstanceLinkEdit extends SimplePNEdit{
 	}
 	
 	@Override
-	public void doEdit() throws DoEditException, NotEnoughMemoryException {
+	public void doEdit() throws DoEditException {
 		((OOBNet)probNet).addInstanceLink(instanceLink);
 	}	
 	

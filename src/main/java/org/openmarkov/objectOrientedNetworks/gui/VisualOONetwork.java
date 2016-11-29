@@ -61,7 +61,7 @@ public class VisualOONetwork extends VisualNetwork
     
     public VisualOONetwork (ProbNet probNet, EditorPanel editorPanel)
     {
-        super (probNet, editorPanel);
+        super (probNet);
     }
 
 
@@ -219,7 +219,7 @@ public class VisualOONetwork extends VisualNetwork
      * are selected, and which are the especific selected nodes. 
      * Also notifies this situation to the menu assistant.
      */
-    private void notifyObjectsSelected() {
+    protected void notifyObjectsSelected() {
 
         for (VisualOOSelectionListener listener : selectionListeners) {
             listener.objectsSelected(

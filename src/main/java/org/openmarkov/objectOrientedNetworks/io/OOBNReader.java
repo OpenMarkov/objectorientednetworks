@@ -116,7 +116,7 @@ public class OOBNReader extends org.openmarkov.io.probmodel.PGMXReader {
 
             // Read Evidence
             Element xMLEvidence = root.getChild(XMLTags.EVIDENCE.toString());
-            evidence = getEvidence(xMLEvidence, probNet);
+            evidence = (ArrayList<EvidenceCase>) getEvidence(xMLEvidence, probNet);
         }
         return new ProbNetInfo(probNet, evidence);
     }

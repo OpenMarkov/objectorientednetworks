@@ -8,6 +8,7 @@
  */
 package org.openmarkov.objectOrientedNetworks.gui;
 
+import org.openmarkov.core.gui.graphic.VisualNetwork;
 import org.openmarkov.core.gui.window.edition.EditorPanel;
 import org.openmarkov.core.gui.window.edition.NetworkPanel;
 
@@ -15,9 +16,10 @@ import org.openmarkov.core.gui.window.edition.NetworkPanel;
 public class OOEditorPanel extends EditorPanel
 {
 
-    public OOEditorPanel (NetworkPanel networkPanel)
+    public OOEditorPanel (NetworkPanel networkPanel, VisualNetwork visualNetwork)
     {
-        super (networkPanel);
-        visualNetwork = new VisualOONetwork (probNet, this);
+        super (networkPanel, visualNetwork);
+        // TODO - review this if it needs to work
+        //visualNetwork = new VisualOONetwork (probNet, this);
     }
 }

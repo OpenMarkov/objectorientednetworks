@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import org.openmarkov.core.exception.ConstraintViolationException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.model.graph.Node;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.ProbNode;
@@ -132,12 +131,9 @@ public class OOBNet extends ProbNet
                         for(Potential potential :  probNet.getPotentials(node.getVariable()))
                         {
                             Potential potentialCopy;
-                            try {
-                                potentialCopy = potential.copy();
-                                potentialCopy.replaceVariable(formalNode.getVariable(), paramNode.getVariable());
-                                potentialsToReplace.put(potential, potentialCopy);
-                            } catch (NotEnoughMemoryException e) {
-                            }
+                            potentialCopy = potential.copy();
+                            potentialCopy.replaceVariable(formalNode.getVariable(), paramNode.getVariable());
+                            potentialsToReplace.put(potential, potentialCopy);
                         }
                         for(ProbNode probNode :  probNet.getProbNodes())
                         {
@@ -145,7 +141,7 @@ public class OOBNet extends ProbNet
                             {
                                 if(probNode.getPotentials().contains(potentialToReplace))
                                 {
-                                    ArrayList<Potential> potentials = probNode.getPotentials();
+                                    ArrayList<Potential> potentials = (ArrayList<Potential>) probNode.getPotentials();
                                     potentials.remove(potentialToReplace);
                                     potentials.add(potentialsToReplace.get(potentialToReplace));
                                     probNode.setPotentials(potentials);

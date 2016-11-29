@@ -19,7 +19,6 @@ import org.openmarkov.core.action.AddLinkEdit;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.exception.DoEditException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.ProbNodeNotFoundException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.model.graph.Link;
@@ -49,7 +48,7 @@ public class AddInstanceEdit  extends CompoundEdit implements PNEdit
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public void doEdit() throws DoEditException, NotEnoughMemoryException,
+	public void doEdit() throws DoEditException,
 			NonProjectablePotentialException, WrongCriterionException {
 		
 		if (oobNet.getInstances().containsKey(instanceName)) {
@@ -144,7 +143,9 @@ public class AddInstanceEdit  extends CompoundEdit implements PNEdit
                 newNode.setComment (originalNode.getComment ());
                 newNode.setRelevance (originalNode.getRelevance ());
                 newNode.setPurpose (originalNode.getPurpose ());
-                newNode.additionalProperties = (HashMap<String, String>)originalNode.additionalProperties.clone ();
+                // TODO - clone should be implemented in the class, has now protected access
+                //newNode.additionalProperties = (HashMap<String, String>)originalNode.additionalProperties.clone ();
+                newNode.additionalProperties = new HashMap<String, String>(originalNode.additionalProperties);
                 instanceNodes.add(newNode);
             }
             catch (Exception e)

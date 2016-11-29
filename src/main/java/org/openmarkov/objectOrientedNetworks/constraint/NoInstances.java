@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.constraint.ConstraintBehavior;
@@ -24,9 +23,10 @@ public class NoInstances extends PNConstraint {
 
 	@Override
 	public boolean checkEdit(ProbNet probNet, PNEdit edit)
-			throws NotEnoughMemoryException, NonProjectablePotentialException,
+			throws NonProjectablePotentialException,
 			WrongCriterionException {
-		ArrayList<PNEdit> edits = UtilConstraints.getEditsType (edit, AddInstanceEdit.class);
+		ArrayList<PNEdit> edits =
+			(ArrayList<PNEdit>) UtilConstraints.getSimpleEditsByType (edit, AddInstanceEdit.class);
 		return edits.isEmpty();
 	}
 	
