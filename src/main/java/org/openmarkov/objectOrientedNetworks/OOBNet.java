@@ -11,12 +11,11 @@ package org.openmarkov.objectOrientedNetworks;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 import org.openmarkov.core.exception.ConstraintViolationException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
-import org.openmarkov.core.model.graph.Node;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.core.model.network.type.BayesianNetworkType;
 import org.openmarkov.objectOrientedNetworks.type.OOBNType;
@@ -86,8 +85,8 @@ public class OOBNet extends ProbNet
      * @param probNode
      * @return
      */
-    private ProbNode getEquivalentNode(Instance sourceInstance, Instance destInstance, ProbNode probNode) {
-        ProbNode equivalentNode = null;
+    private Node getEquivalentNode(Instance sourceInstance, Instance destInstance, Node probNode) {
+        Node equivalentNode = null;
         int i= 0;
         String nodeName = probNode.getName();
         nodeName = nodeName.replace(destInstance.getName()+ ".", "");
@@ -116,17 +115,18 @@ public class OOBNet extends ProbNet
         if(oobn.getNetworkType() instanceof OOBNType)
         {
             probNet = oobn.copy();
-            probNet.getGraph().makeLinksExplicit(false);
+            probNet.makeLinksExplicit(false);
             
             for(InstanceLink instanceLink : ((OOBNet)oobn).getInstanceLinks())
             {
-                for(ProbNode node: instanceLink.getDestSubInstance().getNodes())
+                for(Node node: instanceLink.getDestSubInstance().getNodes())
                 {
-                    ProbNode paramNode = probNet.getProbNode(getEquivalentNode(instanceLink.getSourceInstance(), instanceLink.getDestSubInstance(), node).getVariable());
+                    Node paramNode = probNet.getNode(getEquivalentNode(
+                    		instanceLink.getSourceInstance(), instanceLink.getDestSubInstance(), node).getVariable());
 
                     if(paramNode != null)
                     {
-                        ProbNode formalNode = probNet.getProbNode(node.getVariable());
+                        Node formalNode = probNet.getNode(node.getVariable());
                         // Update potentials
                         HashMap<Potential, Potential> potentialsToReplace = new HashMap<Potential, Potential>();
                         for(Potential potential :  probNet.getPotentials(node.getVariable()))
@@ -136,16 +136,17 @@ public class OOBNet extends ProbNet
                                 potentialCopy = potential.copy();
                                 potentialCopy.replaceVariable(formalNode.getVariable(), paramNode.getVariable());
                                 potentialsToReplace.put(potential, potentialCopy);
-                            } catch (NotEnoughMemoryException e) {
+                            } catch (Exception e) {
+                            	System.err.println(e.getMessage());
                             }
                         }
-                        for(ProbNode probNode :  probNet.getProbNodes())
+                        for(Node probNode :  probNet.getNodes())
                         {
                             for(Potential potentialToReplace :  potentialsToReplace.keySet())
                             {
                                 if(probNode.getPotentials().contains(potentialToReplace))
                                 {
-                                    ArrayList<Potential> potentials = probNode.getPotentials();
+                                    List<Potential> potentials = probNode.getPotentials();
                                     potentials.remove(potentialToReplace);
                                     potentials.add(potentialsToReplace.get(potentialToReplace));
                                     probNode.setPotentials(potentials);
@@ -154,39 +155,39 @@ public class OOBNet extends ProbNet
                         }
                         // Update Links
                         //Replace links to children
-                        if(formalNode == null || formalNode.getNode() == null)
+                        if(formalNode == null)
                         {
                             System.out.println();
                         }
-                        for(Node child :formalNode.getNode().getChildren())
+                        for(Node child : formalNode.getChildren())
                         {
-                            probNet.removeLink(formalNode, (ProbNode)child.getObject(), true);
-                            if(!child.isParent(paramNode.getNode()))
+                            probNet.removeLink(formalNode, child, true);
+                            if(!child.isParent(paramNode))
                             {
-                                probNet.addLink(paramNode, (ProbNode)child.getObject(), true);
+                                probNet.addLink(paramNode, child, true);
                             }
                         }
                         //Replace links from parents
-                        for(Node parent :formalNode.getNode().getParents())
+                        for(Node parent :formalNode.getParents())
                         {
-                            probNet.removeLink((ProbNode)parent.getObject(), formalNode, true);
-                            if(!paramNode.getNode().isParent(parent))
+                            probNet.removeLink(parent, formalNode, true);
+                            if(!paramNode.isParent(parent))
                             {
-                                probNet.addLink((ProbNode)parent.getObject(), paramNode, true);
+                                probNet.addLink(parent, paramNode, true);
                             }
                         }
                         //Replace links between siblings
-                        for(Node sibling :formalNode.getNode().getSiblings())
+                        for(Node sibling :formalNode.getSiblings())
                         {
-                            probNet.removeLink((ProbNode)sibling.getObject(), formalNode, false);                       
-                            probNet.addLink((ProbNode)sibling.getObject(), paramNode, false);
+                            probNet.removeLink(sibling, formalNode, false);                       
+                            probNet.addLink(sibling, paramNode, false);
                         }
                     }
                 }
                 //Remove formal parameter nodes
-                for(ProbNode node: instanceLink.getDestSubInstance().getNodes())
+                for(Node node: instanceLink.getDestSubInstance().getNodes())
                 {
-                    probNet.removeProbNode(probNet.getProbNode(node.getVariable()));
+                    probNet.removeNode(probNet.getNode(node.getVariable()));
                 }
             }
             

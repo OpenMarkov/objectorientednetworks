@@ -10,19 +10,19 @@
 package org.openmarkov.objectOrientedNetworks.action;
 
 import java.util.HashSet;
+import java.util.Set;
 
 import javax.swing.undo.CannotUndoException;
 
-import org.openmarkov.core.action.CRemoveProbNodeEdit;
+import org.openmarkov.core.action.CRemoveNodeEdit;
 import org.openmarkov.core.action.CompoundPNEdit;
 import org.openmarkov.core.action.RemoveLinkEdit;
 import org.openmarkov.core.exception.DoEditException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.model.graph.Link;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.objectOrientedNetworks.Instance;
 import org.openmarkov.objectOrientedNetworks.InstanceAlreadyExistsException;
 import org.openmarkov.objectOrientedNetworks.InstanceLink;
@@ -36,9 +36,9 @@ import org.openmarkov.objectOrientedNetworks.OOBNet;
 public class RemoveInstanceEdit extends CompoundPNEdit {
 	
 	private Instance instance;
-	private HashSet<ProbNode> nodesToRemove;
-	private HashSet<Link> linksToRemove;
-	private HashSet<InstanceLink> instanceLinksToRemove;
+	private Set<Node> nodesToRemove;
+	private Set<Link<Node>> linksToRemove;
+	private Set<InstanceLink> instanceLinksToRemove;
 
 	/**
 	 * @param probNet
@@ -47,13 +47,13 @@ public class RemoveInstanceEdit extends CompoundPNEdit {
 		super(probNet);
 		this.instance = ((OOBNet)probNet).getInstances().get(instanceName);
 		
-		nodesToRemove = new HashSet<ProbNode>();
-		linksToRemove = new HashSet<Link>();
+		nodesToRemove = new HashSet<Node>();
+		linksToRemove = new HashSet<Link<Node>>();
 		instanceLinksToRemove = new HashSet<InstanceLink>();
-		for(ProbNode probNode : instance.getNodes())
+		for(Node probNode : instance.getNodes())
 		{
 			nodesToRemove.add(probNode);
-			linksToRemove.addAll(probNode.getNode().getLinks());
+			linksToRemove.addAll(probNode.getLinks());
 		}
 		for(InstanceLink instanceLink : ((OOBNet)probNet).getInstanceLinks())
 		{
@@ -65,27 +65,23 @@ public class RemoveInstanceEdit extends CompoundPNEdit {
 	}
 
 	@Override
-	public void generateEdits() throws NotEnoughMemoryException,
-			NonProjectablePotentialException, WrongCriterionException {
+	public void generateEdits() throws NonProjectablePotentialException, WrongCriterionException {
 		
-		for(Link link : linksToRemove)
+		for (Link<Node> link : linksToRemove)
 		{
-			edits.add(new RemoveLinkEdit(probNet, 
-						((ProbNode) link.getNode1().getObject()).getVariable(),
-						((ProbNode) link.getNode2().getObject()).getVariable(), 
-						link.isDirected()));
+			edits.add(new RemoveLinkEdit(
+					probNet, link.getNode1().getVariable(), link.getNode2().getVariable(), link.isDirected()));
 		}
 
-		for(ProbNode probNode : nodesToRemove)
+		for (Node probNode : nodesToRemove)
 		{
-			edits.add ( new CRemoveProbNodeEdit( probNet, probNode));
+			edits.add ( new CRemoveNodeEdit( probNet, probNode));
 		}		
 	}
 
 
 	@Override
-	public void doEdit() throws DoEditException, NotEnoughMemoryException,
-			NonProjectablePotentialException, WrongCriterionException {
+	public void doEdit() throws DoEditException, NonProjectablePotentialException, WrongCriterionException {
 		super.doEdit();
 		((OOBNet)probNet).getInstances().remove(instance.getName());
 		for(InstanceLink instanceLink: instanceLinksToRemove)
@@ -108,8 +104,5 @@ public class RemoveInstanceEdit extends CompoundPNEdit {
 		    ((OOBNet)probNet).getInstanceLinks().add(instanceLink);
 		}		
 	}
-
-	
-	
 
 }

@@ -11,18 +11,19 @@ package org.openmarkov.objectOrientedNetworks;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 
 public class Instance {
 	
 	private String name;
 	private OOBNet classNet;
 	private boolean isInput;
-	private ArrayList<ProbNode> instanceNodes;
-	private HashMap<String, Instance> subInstances;
-	private HashMap<Instance, Instance> inputParameters;
+	private List<Node> instanceNodes;
+	private Map<String, Instance> subInstances;
+	private Map<Instance, Instance> inputParameters;
 	
 	/**
 	 * Constructor
@@ -31,7 +32,7 @@ public class Instance {
 	 * @param instanceNodes
 	 * @param isInput
 	 */
-	public Instance(String name, OOBNet classNet, ArrayList<ProbNode> instanceNodes, boolean isInput) {
+	public Instance(String name, OOBNet classNet, List<Node> instanceNodes, boolean isInput) {
 		super();
 		this.name = name;
 		this.classNet = classNet;
@@ -44,8 +45,8 @@ public class Instance {
 		{
 			Instance originalSubinstance = classNet.getInstances().get(subInstanceName);
 
-			ArrayList<ProbNode> subInstanceNodes = new ArrayList<ProbNode>();
-			for(ProbNode originalSubinstanceNode : originalSubinstance.getNodes())
+			ArrayList<Node> subInstanceNodes = new ArrayList<Node>();
+			for(Node originalSubinstanceNode : originalSubinstance.getNodes())
 			{
 				String subinstanceNodeName = name + "." + originalSubinstanceNode.getName();
 				int i = 0;
@@ -72,7 +73,7 @@ public class Instance {
 	 * @param classNet
 	 * @param instanceNodes
 	 */
-	public Instance(String name, OOBNet classNet, ArrayList<ProbNode> instanceNodes) {
+	public Instance(String name, OOBNet classNet, List<Node> instanceNodes) {
 		this(name, classNet, instanceNodes, false);
 	}	
 
@@ -107,7 +108,7 @@ public class Instance {
 	/**
 	 * @return the instanceNodes
 	 */
-	public ArrayList<ProbNode> getNodes() {
+	public List<Node> getNodes() {
 		return instanceNodes;
 	}
 
@@ -115,7 +116,7 @@ public class Instance {
 	 * 
 	 * @return sub instances
 	 */
-	public HashMap<String, Instance> getSubInstances() {
+	public Map<String, Instance> getSubInstances() {
 		return subInstances;
 	}
 

@@ -11,6 +11,8 @@ package org.openmarkov.objectOrientedNetworks.action;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.swing.undo.CompoundEdit;
 import javax.swing.undo.UndoableEdit;
@@ -19,12 +21,11 @@ import org.openmarkov.core.action.AddLinkEdit;
 import org.openmarkov.core.action.PNEdit;
 import org.openmarkov.core.exception.DoEditException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
-import org.openmarkov.core.exception.NotEnoughMemoryException;
-import org.openmarkov.core.exception.ProbNodeNotFoundException;
+import org.openmarkov.core.exception.NodeNotFoundException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.model.graph.Link;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.Potential;
 import org.openmarkov.objectOrientedNetworks.Instance;
@@ -49,36 +50,34 @@ public class AddInstanceEdit  extends CompoundEdit implements PNEdit
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public void doEdit() throws DoEditException, NotEnoughMemoryException,
-			NonProjectablePotentialException, WrongCriterionException {
+	public void doEdit() throws DoEditException, NonProjectablePotentialException, WrongCriterionException {
 		
 		if (oobNet.getInstances().containsKey(instanceName)) {
-			throw new DoEditException("An instance with name " + instanceName
-					+ " alreadyExists");
+			throw new DoEditException("An instance with name " + instanceName + " alreadyExists");
 		}
 		// Calculate top left corner of net
 		double topCorner = Double.POSITIVE_INFINITY;
 		double leftCorner = Double.POSITIVE_INFINITY;
-		for(ProbNode probNode : classNet.getProbNodes())
+		for(Node probNode : classNet.getNodes())
 		{
-			if(probNode.getNode ().getCoordinateX () < leftCorner)
+			if (probNode.getCoordinateX () < leftCorner)
 			{
-				leftCorner = probNode.getNode ().getCoordinateX ();
+				leftCorner = probNode.getCoordinateX ();
 			}
-			if(probNode.getNode ().getCoordinateY () < topCorner)
+			if (probNode.getCoordinateY () < topCorner)
 			{
-				topCorner = probNode.getNode ().getCoordinateY ();
+				topCorner = probNode.getCoordinateY ();
 			}
 			
 		}
 		
 		// Add nodes to the probNet class
-		for(ProbNode probNode : classNet.getProbNodes())
+		for (Node probNode : classNet.getNodes())
 		{
 			Variable variable = new Variable (probNode.getVariable ());
 	        variable.setName (instanceName + "." + variable.getName());	
-	        Point2D.Double position = new Point2D.Double (probNode.getNode ().getCoordinateX () - leftCorner + cursorPositon.getX(),
-	                probNode.getNode ().getCoordinateY () - topCorner + cursorPositon.getY());
+	        Point2D.Double position = new Point2D.Double (probNode.getCoordinateX () - leftCorner + cursorPositon.getX(),
+	                probNode.getCoordinateY () - topCorner + cursorPositon.getY());
 	        
 	        edits.add (new AddInstanceNodeEdit (oobNet, variable, probNode.getNodeType (), position, classNet, instanceName));			
 		}
@@ -90,25 +89,25 @@ public class AddInstanceEdit  extends CompoundEdit implements PNEdit
 		
 		// Add links to the probNet class
         // Gather link creation edits
-        for (Link link : classNet.getGraph().getLinks())
+        for (Link<Node> link : classNet.getLinks())
         {
             try
             {
-                String originalSourceNodeName = classNet.getProbNode (link.getNode1 ()).getName ();
-                String originalDestinationNodeName = classNet.getProbNode (link.getNode2 ()).getName ();
+                String originalSourceNodeName = link.getNode1().getName ();
+                String originalDestinationNodeName = link.getNode2().getName ();
 
                 edits.add(new AddLinkEdit (oobNet,
                         oobNet.getVariable(instanceName + "." + originalSourceNodeName),
                         oobNet.getVariable(instanceName + "." + originalDestinationNodeName),
                         link.isDirected ()));
             }
-            catch (ProbNodeNotFoundException e)
-            {/* Can not possibly happen */
+            catch (NodeNotFoundException e)
+            {// Unreachable code
             }
         }
         
         //Apply link creation edits
-        ArrayList<Link> pastedLinks = new ArrayList<Link> ();
+        List<Link> pastedLinks = new ArrayList<Link> ();
         for (UndoableEdit edit : edits)
         {
             if (edit instanceof AddLinkEdit)
@@ -120,14 +119,14 @@ public class AddInstanceEdit  extends CompoundEdit implements PNEdit
         }
         super.end ();
         
-        ArrayList<ProbNode> instanceNodes = new ArrayList<ProbNode>(); 
+        List<Node> instanceNodes = new ArrayList<Node>(); 
         //Replace potentials to already created nodes with copies of copied nodes
-        for (ProbNode originalNode : classNet.getProbNodes())
+        for (Node originalNode : classNet.getNodes())
         {
-            ArrayList<Potential> newPotentials = new ArrayList<Potential>();
+            List<Potential> newPotentials = new ArrayList<Potential>();
             try
             {
-                ProbNode newNode = oobNet.getProbNode (instanceName + "." + originalNode.getName ());
+                Node newNode = oobNet.getNode (instanceName + "." + originalNode.getName ());
                 for(Potential originalPotential: originalNode.getPotentials ())
                 {
                     Potential potential = originalPotential.copy ();
@@ -144,7 +143,8 @@ public class AddInstanceEdit  extends CompoundEdit implements PNEdit
                 newNode.setComment (originalNode.getComment ());
                 newNode.setRelevance (originalNode.getRelevance ());
                 newNode.setPurpose (originalNode.getPurpose ());
-                newNode.additionalProperties = (HashMap<String, String>)originalNode.additionalProperties.clone ();
+                newNode.additionalProperties = (Map<String, String>) ((HashMap<String, String>) 
+                		originalNode.additionalProperties).clone ();
                 instanceNodes.add(newNode);
             }
             catch (Exception e)

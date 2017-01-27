@@ -9,18 +9,13 @@
 
 package org.openmarkov.objectOrientedNetworks.gui;
 
-
 import java.awt.Cursor;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.Toolkit;
 import java.net.URL;
 
-import org.openmarkov.core.gui.localize.StringResource;
-import org.openmarkov.core.gui.localize.StringResourceLoader;
-
-
-
+import org.openmarkov.core.gui.localize.StringDatabase;
 
 /**
  * This class is used to load cursors from a folder.
@@ -88,8 +83,8 @@ public class CursorLoader {
     /**
      * String resource.
      */
-    private static StringResource stringResource =
-        StringResourceLoader.getUniqueInstance().getBundleMessages();
+    private static StringDatabase stringDatabase =
+    		StringDatabase.getUniqueInstance();
 
     /**
      * This method returns the standard cursor identified by its number.
@@ -105,7 +100,7 @@ public class CursorLoader {
             return new Cursor(cursorNumber);
         } catch (IllegalArgumentException e) {
             String number = Integer.toString(cursorNumber);
-            System.err.println(stringResource.getString(
+            System.err.println(stringDatabase.getString(
                 "CursorStandardNotExists.Text.Label", number));
 
             return null;
@@ -134,7 +129,7 @@ public class CursorLoader {
             } else {
                 image = tk.getImage(resource);
                 if (image == null) {
-                    System.err.println(stringResource.getString(
+                    System.err.println(stringDatabase.getString(
                         "CursorResourceNotExists.Text.Label", CURSORS_PATH
                             + cursorName));
                     return null;
@@ -142,7 +137,7 @@ public class CursorLoader {
                 return tk.createCustomCursor(image, new Point(0, 0), "");
             }
         } catch (Exception ex) {
-            System.err.println(stringResource
+            System.err.println(stringDatabase
                 .getString("CursorResourceNotExists.Text.Label", CURSORS_PATH
                     + cursorName));
 

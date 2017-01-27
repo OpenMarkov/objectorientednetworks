@@ -8,11 +8,11 @@ package org.openmarkov.objectOrientedNetworks.action;
 
 import java.awt.geom.Point2D;
 
-import org.openmarkov.core.action.AddProbNodeEdit;
+import org.openmarkov.core.action.AddNodeEdit;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.PolicyType;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.operation.PotentialOperations;
 import org.openmarkov.objectOrientedNetworks.InstanceNode;
@@ -24,7 +24,7 @@ import org.openmarkov.objectOrientedNetworks.InstanceNode;
  * @author ibermejo
  */
 @SuppressWarnings("serial")
-public class AddInstanceNodeEdit extends AddProbNodeEdit
+public class AddInstanceNodeEdit extends AddNodeEdit
 {
     // Attributes
 
@@ -81,7 +81,7 @@ public class AddInstanceNodeEdit extends AddProbNodeEdit
     {
         // Adds the new variable to network ( creates a probNode instance )
         newNode = new InstanceNode(probNet, variable, nodeType, instanceName);
-        probNet.addProbNode(newNode);
+        probNet.addNode(newNode);
         
         // TODO revisar si es conveniente utilizar una constraint
         // Sets a uniformPotential for the new probNode
@@ -96,18 +96,18 @@ public class AddInstanceNodeEdit extends AddProbNodeEdit
             newNode.setPolicyType (PolicyType.OPTIMAL);
         }
         // Sets the visual node position
-        newNode.getNode ().setCoordinateX ((int) cursorPosition.getX ());
-        newNode.getNode ().setCoordinateY ((int) cursorPosition.getY ());
+        newNode.setCoordinateX ((int) cursorPosition.getX ());
+        newNode.setCoordinateY ((int) cursorPosition.getY ());
     }
 
     public void undo ()
     {
         super.undo ();
-        probNet.removeProbNode (newNode);
+        probNet.removeNode (newNode);
     }
 
     /** @return newNode the new <code>ProbNode</code> added */
-    public ProbNode getProbNode ()
+    public Node getProbNode ()
     {
         return newNode;
     }
@@ -141,6 +141,6 @@ public class AddInstanceNodeEdit extends AddProbNodeEdit
     {
         setTypicalRedo (false);
         super.redo ();
-        probNet.addProbNode (newNode);
+        probNet.addNode (newNode);
     }
 }

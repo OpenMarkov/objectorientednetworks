@@ -11,14 +11,14 @@ package org.openmarkov.objectOrientedNetworks;
 
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 
 /**
  * @author ibermejo
  *
  */
-public class InstanceNode extends ProbNode {
+public class InstanceNode extends Node {
 	
 	private String instanceName;
 
@@ -50,6 +50,5 @@ public class InstanceNode extends ProbNode {
 	public String getInstanceName() {
 		return instanceName;
 	}
-	
 
 }
