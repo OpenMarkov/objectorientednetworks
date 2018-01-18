@@ -15,9 +15,9 @@ import java.awt.event.ActionListener;
 
 import javax.swing.JComboBox;
 
-import org.openmarkov.core.gui.window.MainPanel;
-import org.openmarkov.core.gui.window.mdi.FrameContentPanel;
-import org.openmarkov.core.gui.window.mdi.MDIListener;
+import org.openmarkov.gui.window.MainPanel;
+import org.openmarkov.gui.window.mdi.FrameContentPanel;
+import org.openmarkov.gui.window.mdi.MDIListener;
 
 
 /**

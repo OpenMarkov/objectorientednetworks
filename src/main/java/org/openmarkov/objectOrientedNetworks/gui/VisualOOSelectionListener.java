@@ -11,8 +11,8 @@ package org.openmarkov.objectOrientedNetworks.gui;
 
 import java.util.ArrayList;
 
-import org.openmarkov.core.gui.graphic.VisualLink;
-import org.openmarkov.core.gui.graphic.VisualNode;
+import org.openmarkov.gui.graphic.VisualLink;
+import org.openmarkov.gui.graphic.VisualNode;
 
 /**
  * This interface is implemented by classes interested in objects selected in 

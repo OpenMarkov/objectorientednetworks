@@ -15,7 +15,7 @@ import java.awt.Point;
 import java.awt.Toolkit;
 import java.net.URL;
 
-import org.openmarkov.core.gui.localize.StringDatabase;
+import org.openmarkov.gui.localize.StringDatabase;
 
 /**
  * This class is used to load cursors from a folder.

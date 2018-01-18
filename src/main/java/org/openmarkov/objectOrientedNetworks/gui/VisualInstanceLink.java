@@ -12,7 +12,7 @@ package org.openmarkov.objectOrientedNetworks.gui;
 import java.awt.Graphics2D;
 import java.awt.Shape;
 
-import org.openmarkov.core.gui.graphic.VisualArrow;
+import org.openmarkov.gui.graphic.VisualArrow;
 
 public class VisualInstanceLink extends VisualArrow {
 

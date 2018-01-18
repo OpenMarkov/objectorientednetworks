@@ -8,13 +8,13 @@ import java.awt.geom.Point2D.Double;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
-import org.openmarkov.core.gui.graphic.VisualNetwork;
-import org.openmarkov.core.gui.util.Utilities;
-import org.openmarkov.core.gui.window.MainPanel;
-import org.openmarkov.core.gui.window.edition.EditorPanel;
-import org.openmarkov.core.gui.window.edition.NetworkPanel;
-import org.openmarkov.core.gui.window.edition.mode.EditionMode;
-import org.openmarkov.core.gui.window.edition.mode.EditionState;
+import org.openmarkov.gui.graphic.VisualNetwork;
+import org.openmarkov.gui.util.Utilities;
+import org.openmarkov.gui.window.MainPanel;
+import org.openmarkov.gui.window.edition.EditorPanel;
+import org.openmarkov.gui.window.edition.NetworkPanel;
+import org.openmarkov.gui.window.edition.mode.EditionMode;
+import org.openmarkov.gui.window.edition.mode.EditionState;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.objectOrientedNetworks.action.AddInstanceEdit;
 

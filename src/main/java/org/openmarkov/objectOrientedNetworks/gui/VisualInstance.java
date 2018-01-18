@@ -21,9 +21,9 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
-import org.openmarkov.core.gui.graphic.Segment;
-import org.openmarkov.core.gui.graphic.VisualElement;
-import org.openmarkov.core.gui.graphic.VisualNode;
+import org.openmarkov.gui.graphic.Segment;
+import org.openmarkov.gui.graphic.VisualElement;
+import org.openmarkov.gui.graphic.VisualNode;
 import org.openmarkov.core.model.network.ProbNode;
 import org.openmarkov.objectOrientedNetworks.Instance;
 

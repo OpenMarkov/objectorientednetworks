@@ -9,11 +9,11 @@ import javax.swing.ButtonGroup;
 import javax.swing.JComponent;
 import javax.swing.JToggleButton;
 
-import org.openmarkov.core.gui.loader.element.IconLoader;
-import org.openmarkov.core.gui.localize.StringResource;
-import org.openmarkov.core.gui.localize.StringResourceLoader;
-import org.openmarkov.core.gui.menutoolbar.plugin.Toolbar;
-import org.openmarkov.core.gui.menutoolbar.toolbar.ToolBarBasic;
+import org.openmarkov.gui.loader.element.IconLoader;
+import org.openmarkov.gui.localize.StringResource;
+import org.openmarkov.gui.localize.StringResourceLoader;
+import org.openmarkov.gui.menutoolbar.plugin.Toolbar;
+import org.openmarkov.gui.menutoolbar.toolbar.ToolBarBasic;
 
 @SuppressWarnings("serial")
 @Toolbar(name="Object Oriented")
