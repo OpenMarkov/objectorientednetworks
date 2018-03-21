@@ -9,14 +9,12 @@ package org.openmarkov.objectOrientedNetworks.gui;
 /**
  * This class defines the constants used to identify the actions invoked by the
  * user
- * 
- * @author Iñigo
  *
+ * @author Iñigo
  */
-public class ActionCommands
-{
-    /**
-     * Action invoked when the user wants to instantiate an object.
-     */
-    public static final String INSTANCE_CREATION = "InstanceCreation";    
+public class ActionCommands {
+	/**
+	 * Action invoked when the user wants to instantiate an object.
+	 */
+	public static final String INSTANCE_CREATION = "InstanceCreation";
 }

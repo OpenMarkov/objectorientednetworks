@@ -7,24 +7,25 @@
 
 package org.openmarkov.objectOrientedNetworks;
 
+import org.openmarkov.core.model.network.Node;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.openmarkov.core.model.network.Node;
-
 public class Instance {
-	
+
 	private String name;
 	private OOBNet classNet;
 	private boolean isInput;
 	private List<Node> instanceNodes;
 	private Map<String, Instance> subInstances;
 	private Map<Instance, Instance> inputParameters;
-	
+
 	/**
 	 * Constructor
+	 *
 	 * @param name
 	 * @param classNet
 	 * @param instanceNodes
@@ -38,42 +39,39 @@ public class Instance {
 		this.subInstances = new HashMap<String, Instance>();
 		this.inputParameters = new HashMap<Instance, Instance>();
 		this.isInput = isInput;
-		
-		for(String subInstanceName : classNet.getInstances().keySet())
-		{
+
+		for (String subInstanceName : classNet.getInstances().keySet()) {
 			Instance originalSubinstance = classNet.getInstances().get(subInstanceName);
 
 			ArrayList<Node> subInstanceNodes = new ArrayList<Node>();
-			for(Node originalSubinstanceNode : originalSubinstance.getNodes())
-			{
+			for (Node originalSubinstanceNode : originalSubinstance.getNodes()) {
 				String subinstanceNodeName = name + "." + originalSubinstanceNode.getName();
 				int i = 0;
 				boolean found = false;
-				while(!found && i < instanceNodes.size())
-				{
+				while (!found && i < instanceNodes.size()) {
 					found = instanceNodes.get(i).getName().equals(subinstanceNodeName);
-					if(!found)
-					{
+					if (!found) {
 						++i;
 					}
 				}
 				subInstanceNodes.add(instanceNodes.get(i));
 			}
-			this.subInstances.put(name + "." + subInstanceName, new Instance(name + "." + subInstanceName,
-					originalSubinstance.getClassNet(), subInstanceNodes,
-					originalSubinstance.isInput));
+			this.subInstances.put(name + "." + subInstanceName,
+					new Instance(name + "." + subInstanceName, originalSubinstance.getClassNet(), subInstanceNodes,
+							originalSubinstance.isInput));
 		}
 	}
-	
+
 	/**
 	 * Constructor
+	 *
 	 * @param name
 	 * @param classNet
 	 * @param instanceNodes
 	 */
 	public Instance(String name, OOBNet classNet, List<Node> instanceNodes) {
 		this(name, classNet, instanceNodes, false);
-	}	
+	}
 
 	/**
 	 * @return the isInput
@@ -111,7 +109,6 @@ public class Instance {
 	}
 
 	/**
-	 * 
 	 * @return sub instances
 	 */
 	public Map<String, Instance> getSubInstances() {
@@ -119,21 +116,22 @@ public class Instance {
 	}
 
 	/**
-	 * Adds reference to input parameter 
+	 * Adds reference to input parameter
+	 *
 	 * @param destSubInstance
 	 * @param sourceInstance
 	 */
 	public void addInputParameter(Instance destSubInstance, Instance sourceInstance) {
 		inputParameters.put(destSubInstance, sourceInstance);
 	}
-	
+
 	/**
-	 * Removes reference of input parameter 
+	 * Removes reference of input parameter
+	 *
 	 * @param destSubInstance
 	 */
 	public void removeInputParameter(Instance destSubInstance) {
 		inputParameters.remove(destSubInstance);
-	}	
+	}
 
-	
 }

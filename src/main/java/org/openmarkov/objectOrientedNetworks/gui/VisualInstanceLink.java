@@ -7,29 +7,27 @@
 
 package org.openmarkov.objectOrientedNetworks.gui;
 
-import java.awt.Graphics2D;
-import java.awt.Shape;
-
 import org.openmarkov.gui.graphic.VisualArrow;
+
+import java.awt.*;
 
 public class VisualInstanceLink extends VisualArrow {
 
 	private VisualInstance sourceInstance;
 	private VisualInstance destinationInstance;
-	
+
 	public VisualInstanceLink(VisualInstance sourceInstance, VisualInstance destinationInstance) {
 		super(sourceInstance.getPosition(), destinationInstance.getPosition());
 		this.sourceInstance = sourceInstance;
 		this.destinationInstance = destinationInstance;
 	}
-	
+
 	/**
 	 * Returns the shape of the arrow so that it can be selected with the mouse.
-	 * 
+	 *
 	 * @return shape of the arrow.
 	 */
-	@Override
-	public Shape getShape(Graphics2D g) {
+	@Override public Shape getShape(Graphics2D g) {
 
 		setStartPoint(sourceInstance.getCutPoint(destinationInstance.getCenter()));
 		setEndPoint(destinationInstance.getCutPoint(sourceInstance.getCenter()));
@@ -38,18 +36,15 @@ public class VisualInstanceLink extends VisualArrow {
 
 	/**
 	 * Paints the visual link into the graphics object.
-	 * 
-	 * @param g
-	 *            graphics object where paint the link.
+	 *
+	 * @param g graphics object where paint the link.
 	 */
-	@Override
-	public void paint(Graphics2D g) {
-		
+	@Override public void paint(Graphics2D g) {
+
 		setStartPoint(sourceInstance.getCutPoint(destinationInstance.getCenter()));
 		setEndPoint(destinationInstance.getCutPoint(sourceInstance.getCenter()));
-		
+
 		super.paint(g);
-	}	
-	
+	}
 
 }

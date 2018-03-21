@@ -6,7 +6,6 @@
  */
 package org.openmarkov.objectOrientedNetworks;
 
-@SuppressWarnings("serial")
-public class InstanceAlreadyExistsException extends Exception {
+@SuppressWarnings("serial") public class InstanceAlreadyExistsException extends Exception {
 
 }

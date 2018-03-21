@@ -12,32 +12,29 @@ import org.openmarkov.core.model.network.type.NetworkType;
 import org.openmarkov.core.model.network.type.plugin.ProbNetType;
 import org.openmarkov.objectOrientedNetworks.constraint.NoInstances;
 
-@ProbNetType(name="OOBN")
-public class OOBNType extends NetworkType
-{
-    private static OOBNType instance = null;
+@ProbNetType(name = "OOBN") public class OOBNType extends NetworkType {
+	private static OOBNType instance = null;
 
-    // Constructor
-    protected OOBNType ()
-    {
-        super ();
-        overrideConstraintBehavior (NoInstances.class, ConstraintBehavior.NO);
-    }
+	// Constructor
+	protected OOBNType() {
+		super();
+		overrideConstraintBehavior(NoInstances.class, ConstraintBehavior.NO);
+	}
 
-    // Methods
-    public static OOBNType getUniqueInstance ()
-    {
-        if (instance == null)
-        {
-            instance = new OOBNType ();
-        }
-        return instance;
-    }
+	// Methods
+	public static OOBNType getUniqueInstance() {
+		if (instance == null) {
+			instance = new OOBNType();
+		}
+		return instance;
+	}
 
-    /** @return String "OOBN" */
-    public String toString() {
-    	return "OOBN";
-    }
-    
+	/**
+	 * @return String "OOBN"
+	 */
+	public String toString() {
+		return "OOBN";
+	}
+
 }
 

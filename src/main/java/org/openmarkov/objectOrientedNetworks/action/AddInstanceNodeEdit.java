@@ -7,27 +7,26 @@
 
 package org.openmarkov.objectOrientedNetworks.action;
 
-import java.awt.geom.Point2D;
-
 import org.openmarkov.core.action.AddNodeEdit;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.PolicyType;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.core.model.network.potential.operation.PotentialOperations;
 import org.openmarkov.objectOrientedNetworks.InstanceNode;
 
+import java.awt.geom.Point2D;
+
 /**
  * <code>AddProbNodeEdit</code> is a edit that allow add a node to
  * <code>ProbNet</code> object.
- * @version 1 02/05/10
+ *
  * @author ibermejo
+ * @version 1 02/05/10
  */
-@SuppressWarnings("serial")
-public class AddInstanceNodeEdit extends AddNodeEdit
-{
-    // Attributes
+@SuppressWarnings("serial") public class AddInstanceNodeEdit extends AddNodeEdit {
+	// Attributes
 
 	/**
 	 * Class of the instance node
@@ -38,110 +37,90 @@ public class AddInstanceNodeEdit extends AddNodeEdit
 	 */
 	protected String instanceName;
 
-    /**
-     * Creates a new <code>AddInstanceNodeEdit</code> with the network where the new
-     * new node will be added and basic information about it.
-     * @param probNet the <code>ProbNet</code> where the new node will be added.
-     * @param variable the variable contained in the new node
-     * @param nodeType The new node type.
-     * @param cursorPosition the position (coordinates X,Y) of the node.
-     * @param classNet class of the instance.
-     * @param instanceName name of the instance.
-     */
-    public AddInstanceNodeEdit (ProbNet probNet,
-                            Variable variable,
-                            NodeType nodeType,
-                            Point2D.Double cursorPosition,
-                            ProbNet classNet,
-                            String instanceName)
-    {
-        super (probNet, variable, nodeType, cursorPosition);
-        this.classNet = classNet;
-        this.instanceName = instanceName;
-    }
-    
-    /**
-     * Creates a new <code>AddInstanceNodeEdit</code> with the network where the new
-     * new node will be added and basic information about it.
-     * @param probNet the <code>ProbNet</code> where the new node will be added.
-     * @param variable the variable contained in the new node
-     * @param nodeType The new node type.
-     */
-    public AddInstanceNodeEdit (ProbNet probNet,
-                            Variable variable,
-                            NodeType nodeType, 
-                            ProbNet classNet,
-                            String instanceName)
-    {
-        this (probNet, variable, nodeType, new Point2D.Double(), classNet, instanceName);
-    }    
-    
+	/**
+	 * Creates a new <code>AddInstanceNodeEdit</code> with the network where the new
+	 * new node will be added and basic information about it.
+	 *
+	 * @param probNet        the <code>ProbNet</code> where the new node will be added.
+	 * @param variable       the variable contained in the new node
+	 * @param nodeType       The new node type.
+	 * @param cursorPosition the position (coordinates X,Y) of the node.
+	 * @param classNet       class of the instance.
+	 * @param instanceName   name of the instance.
+	 */
+	public AddInstanceNodeEdit(ProbNet probNet, Variable variable, NodeType nodeType, Point2D.Double cursorPosition,
+			ProbNet classNet, String instanceName) {
+		super(probNet, variable, nodeType, cursorPosition);
+		this.classNet = classNet;
+		this.instanceName = instanceName;
+	}
 
-    @Override
-    public void doEdit ()
-    {
-        // Adds the new variable to network ( creates a probNode instance )
-        newNode = new InstanceNode(probNet, variable, nodeType, instanceName);
-        probNet.addNode(newNode);
-        
-        // TODO revisar si es conveniente utilizar una constraint
-        // Sets a uniformPotential for the new probNode
-        // Decision node has no potential when is created
-        if (nodeType != NodeType.DECISION)
-        {
-           newNode = probNet.addPotential (PotentialOperations.getUniformPotential (probNet, variable,
-                                                                           nodeType));
-        }
-        else
-        {
-            newNode.setPolicyType (PolicyType.OPTIMAL);
-        }
-        // Sets the visual node position
-        newNode.setCoordinateX ((int) cursorPosition.getX ());
-        newNode.setCoordinateY ((int) cursorPosition.getY ());
-    }
+	/**
+	 * Creates a new <code>AddInstanceNodeEdit</code> with the network where the new
+	 * new node will be added and basic information about it.
+	 *
+	 * @param probNet  the <code>ProbNet</code> where the new node will be added.
+	 * @param variable the variable contained in the new node
+	 * @param nodeType The new node type.
+	 */
+	public AddInstanceNodeEdit(ProbNet probNet, Variable variable, NodeType nodeType, ProbNet classNet,
+			String instanceName) {
+		this(probNet, variable, nodeType, new Point2D.Double(), classNet, instanceName);
+	}
 
-    public void undo ()
-    {
-        super.undo ();
-        probNet.removeNode (newNode);
-    }
+	@Override public void doEdit() {
+		// Adds the new variable to network ( creates a probNode instance )
+		newNode = new InstanceNode(probNet, variable, nodeType, instanceName);
+		probNet.addNode(newNode);
 
-    /** @return newNode the new <code>ProbNode</code> added */
-    public Node getProbNode ()
-    {
-        return newNode;
-    }
-    
-    public Variable getVariable ()
-    {
-        return variable;
-    }
-    
-    public NodeType getNodeType ()
-    {
-        return nodeType;
-    }        
+		// TODO revisar si es conveniente utilizar una constraint
+		// Sets a uniformPotential for the new probNode
+		// Decision node has no potential when is created
+		if (nodeType != NodeType.DECISION) {
+			newNode = probNet.addPotential(PotentialOperations.getUniformPotential(probNet, variable, nodeType));
+		} else {
+			newNode.setPolicyType(PolicyType.OPTIMAL);
+		}
+		// Sets the visual node position
+		newNode.setCoordinateX((int) cursorPosition.getX());
+		newNode.setCoordinateY((int) cursorPosition.getY());
+	}
 
-    public String getPresentationName ()
-    {
-        return "Edit.AddProbNodeEdit";
-    }
+	public void undo() {
+		super.undo();
+		probNet.removeNode(newNode);
+	}
 
-    public String getUndoPresentationName ()
-    {
-        return "Edit.AddProbNodeEdit.Undo";
-    }
+	/**
+	 * @return newNode the new <code>ProbNode</code> added
+	 */
+	public Node getProbNode() {
+		return newNode;
+	}
 
-    public String getRedoPresentationName ()
-    {
-        return "Edit.AddProbNodeEdit.Redo";
-    }
+	public Variable getVariable() {
+		return variable;
+	}
 
-    public void redo ()
-    {
-        setTypicalRedo (false);
-        super.redo ();
-        probNet.addNode (newNode);
-    }
+	public NodeType getNodeType() {
+		return nodeType;
+	}
+
+	public String getPresentationName() {
+		return "Edit.AddProbNodeEdit";
+	}
+
+	public String getUndoPresentationName() {
+		return "Edit.AddProbNodeEdit.Undo";
+	}
+
+	public String getRedoPresentationName() {
+		return "Edit.AddProbNodeEdit.Redo";
+	}
+
+	public void redo() {
+		setTypicalRedo(false);
+		super.redo();
+		probNet.addNode(newNode);
+	}
 }

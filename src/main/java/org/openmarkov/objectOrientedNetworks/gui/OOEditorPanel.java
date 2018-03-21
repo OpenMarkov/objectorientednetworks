@@ -9,13 +9,10 @@ package org.openmarkov.objectOrientedNetworks.gui;
 import org.openmarkov.gui.window.edition.EditorPanel;
 import org.openmarkov.gui.window.edition.NetworkPanel;
 
-@SuppressWarnings("serial")
-public class OOEditorPanel extends EditorPanel
-{
+@SuppressWarnings("serial") public class OOEditorPanel extends EditorPanel {
 
-    public OOEditorPanel (NetworkPanel networkPanel)
-    {
-        super (networkPanel);
-        visualNetwork = new VisualOONetwork (probNet, this);
-    }
+	public OOEditorPanel(NetworkPanel networkPanel) {
+		super(networkPanel);
+		visualNetwork = new VisualOONetwork(probNet, this);
+	}
 }

@@ -9,7 +9,6 @@ package org.openmarkov.objectOrientedNetworks.io;
 
 import org.jdom.Attribute;
 import org.jdom.Element;
-import org.openmarkov.core.io.format.annotation.FormatType;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.io.probmodel.PGMXWriter;
 import org.openmarkov.io.probmodel.strings.XMLTags;
@@ -37,9 +36,10 @@ public class OOBNWriter extends PGMXWriter {
 	private static String FORMAT_VERSION_NUMBER = "0.2.0";
 
 	// Methods
+
 	/**
 	 * Singleton pattern.
-	 * 
+	 *
 	 * @return <code>Reader</code>
 	 */
 	public static OOBNWriter getUniqueInstance() {
@@ -48,32 +48,24 @@ public class OOBNWriter extends PGMXWriter {
 		}
 		return writer;
 	}
-	
-    protected void getProbNetChildren(ProbNet probNet, Element probNetElement) {
-        getAdditionalConstraints(probNet, probNetElement, new Element(
-                XMLTags.ADDITIONAL_CONSTRAINTS.toString()));
-        getProbNetComment(probNet, probNetElement,
-                new Element(XMLTags.COMMENT.toString()));
-        getLanguage(probNet, probNetElement,
-                new Element(XMLTags.LANGUAGE.toString()));
-        getVariables(probNet, probNetElement,
-                new Element(XMLTags.VARIABLES.toString()));
-        getLinks(probNet, probNetElement, new Element(XMLTags.LINKS.toString()));
-        getPotentials(probNet, probNetElement,
-                new Element(XMLTags.POTENTIALS.toString()));
-        getPRM(probNet, probNetElement,
-                new Element(OOXMLTags.PRM.toString()));
-        getAgents(probNet, probNetElement, new Element(XMLTags.AGENTS.toString()));
-        getDecisionCriteria(probNet, probNetElement, 
-                new Element(XMLTags.DECISION_CRITERIA.toString()));
-    }
-    
-    protected void getPRM(ProbNet probNet, Element probNetElement,
-			Element prmElement) {
-		
-		if (((OOBNet)probNet).getInstances().size() > 0) {
+
+	protected void getProbNetChildren(ProbNet probNet, Element probNetElement) {
+		getAdditionalConstraints(probNet, probNetElement, new Element(XMLTags.ADDITIONAL_CONSTRAINTS.toString()));
+		getProbNetComment(probNet, probNetElement, new Element(XMLTags.COMMENT.toString()));
+		getLanguage(probNet, probNetElement, new Element(XMLTags.LANGUAGE.toString()));
+		getVariables(probNet, probNetElement, new Element(XMLTags.VARIABLES.toString()));
+		getLinks(probNet, probNetElement, new Element(XMLTags.LINKS.toString()));
+		getPotentials(probNet, probNetElement, new Element(XMLTags.POTENTIALS.toString()));
+		getPRM(probNet, probNetElement, new Element(OOXMLTags.PRM.toString()));
+		getAgents(probNet, probNetElement, new Element(XMLTags.AGENTS.toString()));
+		getDecisionCriteria(probNet, probNetElement, new Element(XMLTags.DECISION_CRITERIA.toString()));
+	}
+
+	protected void getPRM(ProbNet probNet, Element probNetElement, Element prmElement) {
+
+		if (((OOBNet) probNet).getInstances().size() > 0) {
 			Element instancesElement = new Element(OOXMLTags.INSTANCES.toString());
-			for (Instance instance : ((OOBNet)probNet).getInstances().values()) {
+			for (Instance instance : ((OOBNet) probNet).getInstances().values()) {
 				Element instanceElement = new Element(OOXMLTags.INSTANCE.toString());
 				instanceElement.setAttribute(new Attribute("name", instance.getName()));
 				instanceElement.setAttribute(new Attribute("class", instance.getClassNet().getName()));
@@ -82,20 +74,22 @@ public class OOBNWriter extends PGMXWriter {
 			}
 			prmElement.addContent(instancesElement);
 
-			if (((OOBNet)probNet).getInstanceLinks().size() > 0) {
+			if (((OOBNet) probNet).getInstanceLinks().size() > 0) {
 				Element instanceLinksElement = new Element(OOXMLTags.INSTANCE_LINKS.toString());
-				for (InstanceLink instanceLink : ((OOBNet)probNet).getInstanceLinks()) {
+				for (InstanceLink instanceLink : ((OOBNet) probNet).getInstanceLinks()) {
 					Element instanceLinkElement = new Element(OOXMLTags.INSTANCE_LINK.toString());
-					instanceLinkElement.setAttribute(new Attribute("source", instanceLink.getSourceInstance().getName()));
-					instanceLinkElement.setAttribute(new Attribute("destination", instanceLink.getDestInstance().getName()));
-					instanceLinkElement.setAttribute(new Attribute("parameter", instanceLink.getDestSubInstance().getName()));
+					instanceLinkElement
+							.setAttribute(new Attribute("source", instanceLink.getSourceInstance().getName()));
+					instanceLinkElement
+							.setAttribute(new Attribute("destination", instanceLink.getDestInstance().getName()));
+					instanceLinkElement
+							.setAttribute(new Attribute("parameter", instanceLink.getDestSubInstance().getName()));
 					instanceLinksElement.addContent(instanceLinkElement);
 				}
 				prmElement.addContent(instanceLinksElement);
 			}
 			probNetElement.addContent(prmElement);
-		}		
-	}	
-    
-  
+		}
+	}
+
 }

@@ -7,21 +7,21 @@
 
 package org.openmarkov.objectOrientedNetworks;
 
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.NodeType;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 
 /**
  * @author ibermejo
- *
  */
 public class InstanceNode extends Node {
-	
+
 	private String instanceName;
 
 	/**
 	 * Constructor for InstanceNode
+	 *
 	 * @param probNet
 	 * @param variable
 	 * @param nodeType
@@ -30,16 +30,17 @@ public class InstanceNode extends Node {
 		super(probNet, variable, nodeType);
 		this.instanceName = instanceName;
 	}
-	
+
 	/**
 	 * Constructor for InstanceNode
+	 *
 	 * @param node
 	 */
 	public InstanceNode(InstanceNode node) {
 		super(node);
 		this.instanceName = node.getInstanceName();
-	}	
-	
+	}
+
 	/**
 	 * @return the instanceName
 	 */

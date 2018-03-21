@@ -7,21 +7,18 @@
 
 package org.openmarkov.objectOrientedNetworks.gui;
 
-
-import java.awt.Dimension;
-import java.awt.event.ActionListener;
-
-import javax.swing.JComboBox;
-
 import org.openmarkov.gui.window.MainPanel;
 import org.openmarkov.gui.window.mdi.FrameContentPanel;
 import org.openmarkov.gui.window.mdi.MDIListener;
 
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionListener;
 
 /**
  * This class fills its combobox and listen to it to send action commands
  * defined in the class ActionCommands.
- * 
+ *
  * @author ibermejo
  */
 public class ClassComboBox extends JComboBox implements MDIListener {
@@ -38,9 +35,8 @@ public class ClassComboBox extends JComboBox implements MDIListener {
 
 	/**
 	 * Constructor that fills and initialize the combobox.
-	 * 
-	 * @param newListener
-	 *            object that listens to the zoom values.
+	 *
+	 * @param newListener object that listens to the zoom values.
 	 */
 	public ClassComboBox(ActionListener newListener) {
 
@@ -61,28 +57,25 @@ public class ClassComboBox extends JComboBox implements MDIListener {
 		MainPanel.getUniqueInstance().getMdi().addFrameStateListener(this);
 	}
 
-//	/**
-//	 * Invoked when an item has been selected.
-//	 * 
-//	 * @param e
-//	 *            event information.
-//	 */
-//	public void selectedItemChanged(ItemEvent e) {
-//		//TODO implement
-//		listener.actionPerformed(new MenuActionEvent(this, 0, newActionCommand, this.selectedItemChanged());
-//	}
-
+	//	/**
+	//	 * Invoked when an item has been selected.
+	//	 *
+	//	 * @param e
+	//	 *            event information.
+	//	 */
+	//	public void selectedItemChanged(ItemEvent e) {
+	//		//TODO implement
+	//		listener.actionPerformed(new MenuActionEvent(this, 0, newActionCommand, this.selectedItemChanged());
+	//	}
 
 	/**
 	 * Enables the combo box so that items can be selected. When the combo box
 	 * is disabled, items cannot be selected, values cannot be typed into its
 	 * field and no elements are selected.
-	 * 
-	 * @param b
-	 *            true enables the combobox and false disables it.
+	 *
+	 * @param b true enables the combobox and false disables it.
 	 */
-	@Override
-	public void setEnabled(boolean b) {
+	@Override public void setEnabled(boolean b) {
 
 		if (!b) {
 			setSelectedIndex(-1);
@@ -94,14 +87,13 @@ public class ClassComboBox extends JComboBox implements MDIListener {
 		// Remove from list
 		this.removeItem(contentPanel.getTitle());
 	}
-	
+
 	public void frameSelected(FrameContentPanel contentPanel) {
 		// Do nothing
-		
+
 	}
 
-	public void frameTitleChanged(FrameContentPanel contentPanel,
-			String oldName, String newName) {
+	public void frameTitleChanged(FrameContentPanel contentPanel, String oldName, String newName) {
 		// TODO Update list
 		this.removeItem(oldName);
 		this.addItem(newName);

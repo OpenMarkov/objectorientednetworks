@@ -7,13 +7,14 @@
 package org.openmarkov.objectOrientedNetworks;
 
 public class InstanceLink {
-	
+
 	private Instance sourceInstance;
 	private Instance destInstance;
 	private Instance destSubInstance;
-	
+
 	/**
 	 * Constructor
+	 *
 	 * @param sourceInstance
 	 * @param destInstance
 	 */
@@ -44,6 +45,5 @@ public class InstanceLink {
 	public Instance getDestSubInstance() {
 		return destSubInstance;
 	}
-
 
 }
