@@ -33,9 +33,7 @@ public class InstanceNode extends Node {
 	
 	/**
 	 * Constructor for InstanceNode
-	 * @param probNet
-	 * @param variable
-	 * @param nodeType
+	 * @param node
 	 */
 	public InstanceNode(InstanceNode node) {
 		super(node);

@@ -26,9 +26,7 @@ public class OOBNet extends ProbNet
     
     /**
      * 
-     * @param classNet
-     * @param instanceName
-     * @param instanceNodes 
+     * @param instance
      * @throws InstanceAlreadyExistsException
      */
     public void addInstance(Instance instance)

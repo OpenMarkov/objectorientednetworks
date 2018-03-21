@@ -228,8 +228,7 @@ public class VisualOONetwork extends VisualNetwork
     /**
      * Sets the selection state of an instance.
      * 
-     * @param node
-     *            node to be selected/deselected.
+     * @param instance
      * @param selected
      *            new selection state.
      */
