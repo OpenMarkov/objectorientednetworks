@@ -8,6 +8,7 @@ package org.openmarkov.objectOrientedNetworks;
 
 import org.openmarkov.core.exception.OpenMarkovException;
 
-@SuppressWarnings("serial") public class InstanceAlreadyExistsException extends OpenMarkovException {
+@OpenMarkovException(name = "InstanceAlreadyExistsException")
+@SuppressWarnings("serial") public class InstanceAlreadyExistsException extends Exception {
 
 }
